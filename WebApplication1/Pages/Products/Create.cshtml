@@ -1,0 +1,31 @@
+﻿@page
+@model WebApplication1.Pages.Products.CreateModel
+
+<h2>Создать новый товар</h2>
+
+@if (!string.IsNullOrEmpty(Model.ResponseMessage))
+{
+    <div>@Model.ResponseMessage</div>
+}
+
+<form method="post">
+    <div>
+        <label>Название</label>
+        <input asp-for="NewProduct.Name" />
+    </div>
+    <div>
+        <label>Код</label>
+        <input asp-for="NewProduct.Code" />
+    </div>
+    <div>
+        <label>Цена</label>
+        <input asp-for="NewProduct.Price" type="number" />
+    </div>
+    <div>
+        <label>Количество</label>
+        <input asp-for="NewProduct.Quantity" type="number" />
+    </div>
+    <button type="submit">Создать</button>
+</form>
+
+<a href="/Products/Index">Назад</a>

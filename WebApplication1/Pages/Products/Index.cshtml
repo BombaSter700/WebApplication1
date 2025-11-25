@@ -1,0 +1,43 @@
+﻿@page
+@model WebApplication1.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Список товаров";
+}
+<h2>Товары</h2>
+
+@if (!string.IsNullOrEmpty(Model.ResponseMessage))
+{
+    <div>@Model.ResponseMessage</div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Наименование</th>
+            <th>Код</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Доход</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model.Products)
+        {
+            <tr>
+                <td>@product.Id</td>
+                <td>@product.Name</td>
+                <td>@product.Code</td>
+                <td>@product.Price ₽</td>
+                <td>@product.Quantity</td>
+                <td>@product.Income ₽</td>
+                <td>
+                    <a href="/Products/EditClassModel?Id=@product.Id">Редактировать</a> |
+                    <a href="/Products/Create">Создать</a>
+                    <a href="/Products/Delete?id=@product.Id">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

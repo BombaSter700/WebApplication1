@@ -1,0 +1,32 @@
+﻿@page
+@model WebApplication1.Pages.Products.EditClassModelModel
+
+<h2>Редактирование товара</h2>
+
+@if (!string.IsNullOrEmpty(Model.ResponseMessage))
+{
+    <div>@Model.ResponseMessage</div>
+}
+
+<form method="post">
+    <input asp-for="MyProduct.Id" type="hidden" />
+    <div>
+        <label>Название</label>
+        <input asp-for="MyProduct.Name" />
+    </div>
+    <div>
+        <label>Код</label>
+        <input asp-for="MyProduct.Code" />
+    </div>
+    <div>
+        <label>Цена</label>
+        <input asp-for="MyProduct.Price" type="number" />
+    </div>
+    <div>
+        <label>Количество</label>
+        <input asp-for="MyProduct.Quantity" type="number" />
+    </div>
+    <button type="submit">Сохранить</button>
+</form>
+
+<a href="/Products/Index">Назад</a>
